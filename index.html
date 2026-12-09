@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 스튜디오 · 안티그래비티 실습실</title>
-<meta name="description" content="2026 AI·디지털지식나눔교사 3~4차시 구글 AI 스튜디오 · 안티그래비티 실습 웹앱 · 비산초등학교 신동영">
+<meta name="description" content="구글 AI 스튜디오 · 안티그래비티 · AI 에듀케이터 시리즈(GES) 실습 웹앱 · 비산초등학교 신동영">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='10' r='6' fill='%234285F4'/%3E%3Ccircle cx='22' cy='10' r='6' fill='%23EA4335'/%3E%3Ccircle cx='10' cy='22' r='6' fill='%23FBBC04'/%3E%3Ccircle cx='22' cy='22' r='6' fill='%2334A853'/%3E%3C/svg%3E">
@@ -235,7 +235,7 @@
     th, td { padding: 10px; }
   }
 
-  /* ── 3~4차시 전용 색 (1~2차시와 구분) ── */
+  /* ── 이 실습실 전용 색 (앱스 스크립트 실습실과 구분) ── */
   :root { --blue: #5148e5; --blue-soft: #eeedfd; --blue-ink: #3a32b8; }
   .btn.primary:hover { background: #4239d4; }
 
@@ -328,12 +328,13 @@
   <div class="topbar-inner">
     <a class="brand" href="#home">
       <span class="dots"><i></i><i></i><i></i><i></i></span>
-      <span><b>AI 스튜디오 · 안티그래비티 실습실</b><small>2026 AI·디지털지식나눔교사 · 3~4차시</small></span>
+      <span><b>AI 스튜디오 · 안티그래비티 실습실</b><small>Google AI Studio · Antigravity · GES</small></span>
     </a>
     <nav class="tabs" id="tabs">
       <a href="#home" data-view="home">홈</a>
       <a href="#studio" data-view="studio">AI 스튜디오</a>
       <a href="#agy" data-view="agy">안티그래비티</a>
+      <a href="#ges" data-view="ges">GES 배지</a>
       <a href="#compare" data-view="compare">비교 · 선택</a>
       <a href="#plan" data-view="plan">적용 계획</a>
       <a href="#share" data-view="share">함께 공유</a>
@@ -345,6 +346,7 @@
   <section class="view" id="view-home"></section>
   <section class="view" id="view-studio"></section>
   <section class="view" id="view-agy"></section>
+  <section class="view" id="view-ges"></section>
   <section class="view" id="view-compare"></section>
   <section class="view" id="view-plan"></section>
   <section class="view" id="view-share"></section>
@@ -353,20 +355,24 @@
 <footer>
   <div class="inner">
     <span>자료 제작 · <b>비산초등학교 신동영</b></span>
-    <span>2026 AI·디지털지식나눔교사(1기) 구글 AI 스튜디오 · 안티그래비티 활용</span>
+    <span>구글 AI 스튜디오 · 안티그래비티 · AI 에듀케이터 시리즈(GES) 실습실</span>
   </div>
 </footer>
 <div class="toast" id="toast"></div>
 
 <script>
-/* '함께 공유' 게시판 주소 (1~2차시 실습실과 같은 게시판을 함께 씁니다) */
+/* '함께 공유' 게시판 주소 (앱스 스크립트 실습실과 같은 게시판을 함께 씁니다) */
 const SHARE_API_URL = 'https://script.google.com/macros/s/AKfycbwkZmrf5dgmse7oxgY_ioNqymPvPemqpPaAOsg9jm_qLLYYGae2SMvwpLyngGrI53FF/exec';
 </script>
 <script>
-/* 3~4차시 실습 웹앱 콘텐츠
+/* AI 스튜디오 · 안티그래비티 · GES 실습 웹앱 콘텐츠
  * - 텍스트 안의 **굵게**, `코드` 표기는 화면에서 서식으로 바뀝니다.
- * - 화면 이름·메뉴는 2026년 10월 기준입니다. 업데이트로 위치나 이름이 바뀔 수 있습니다.
+ * - 화면 이름·메뉴는 업데이트로 위치나 이름이 바뀔 수 있습니다.
  */
+/* 구글 AI 에듀케이터 시리즈(GES) 주소 — 쌤.닷컴/ges 가 이 주소로 연결됩니다. */
+const GES_URL = 'https://educertifications.google/google-ai-educator-series';
+const GES_BADGE_URL = 'https://kr.educertifications.google/google-ai-educator-series/badges/';
+
 /* 안티그래비티 교사용 작업 규칙 — '규칙(Rules)'과 '연결 실습 2~3단계'에서 함께 씁니다. */
 const TEACHER_RULES = `# Antigravity Agent 작동 규칙 (Rules)
 
@@ -402,9 +408,8 @@ const TEACHER_RULES = `# Antigravity Agent 작동 규칙 (Rules)
 window.APP_DATA = {
   course: {
     title: 'AI 스튜디오 · 안티그래비티 실습실',
-    date: '2026. 10. 22.(목) 19:00~21:00',
     author: '비산초등학교 신동영',
-    prevLab: 'https://gas-lab-2026.vercel.app/'
+    prevLab: 'https://apps-script-lab.vercel.app/'
   },
 
   quickLinks: [
@@ -413,12 +418,14 @@ window.APP_DATA = {
     { label: 'API 키 관리', url: 'https://aistudio.google.com/apikey', note: 'Gemini API 키 발급' },
     { label: 'Antigravity 다운로드', url: 'https://antigravity.google/', note: 'Windows · macOS · Linux' },
     { label: 'Antigravity 공식 문서', url: 'https://antigravity.google/docs/getting-started', note: '빠른 시작 · 설정 안내' },
-    { label: 'GitHub', url: 'https://github.com/', note: '코드 저장소 (선택)' }
+    { label: 'GitHub', url: 'https://github.com/', note: '코드 저장소 (선택)' },
+    { label: 'GES (쌤.닷컴/ges)', url: GES_URL, note: 'AI 에듀케이터 시리즈 · 무료 연수와 배지' },
+    { label: 'GES 내 배지 확인', url: GES_BADGE_URL, note: '받은 디지털 배지 보기' }
   ],
 
   sessions: [
     {
-      no: '3차시', time: '19:00~20:00', title: '구글 AI 스튜디오 활용',
+      no: 'PART 1', time: '약 60분', title: '구글 AI 스튜디오 활용',
       items: [
         { text: 'AI 스튜디오의 특징과 구조 이해 (Playground · Build · Dashboard)', go: 'studio/a-tour' },
         { text: 'Build 모드로 교과 맞춤 웹앱 제작 → 다듬기 도구 6가지', go: 'studio/a-build' },
@@ -428,13 +435,23 @@ window.APP_DATA = {
       ]
     },
     {
-      no: '4차시', time: '20:00~21:00', title: '구글 안티그래비티 활용',
+      no: 'PART 2', time: '약 60분', title: '구글 안티그래비티 활용',
       items: [
         { text: '에이전트형 개발 도구 개념 · 설치와 안전한 첫 설정', go: 'agy/g-concept' },
-        { text: '3차시 결과물 이어받기 → 연결 실습 2~3단계(AI 기능 · 데이터베이스) → 기능 추가', go: 'agy/g-import' },
+        { text: 'AI 스튜디오 결과물 이어받기 → 연결 실습 2~3단계(AI 기능 · 데이터베이스) → 기능 추가', go: 'agy/g-import' },
         { text: '규칙(Rules) · 스킬(Skills) · MCP 설치', go: 'agy/g-rules' },
         { text: '연계 프로젝트: 성찰일지(한글 서식) · 공적조서 · NotebookLM 슬라이드', go: 'agy/g-reflect' },
         { text: '완성 도구 시연 · 우리 학교 적용 계획 세우기', go: 'plan' }
+      ]
+    },
+    {
+      no: 'PART 3', time: '세션당 10~15분', title: '구글 AI 에듀케이터 시리즈(GES)',
+      items: [
+        { text: 'GES란? 세션 14개 한눈에', go: 'ges/e-intro' },
+        { text: '접속과 최초 등록 → 퀴즈 풀고 배지 받기', go: 'ges/e-join' },
+        { text: '뱃지 ① Gemini를 활용한 바이브 코딩 입문 (기초)', go: 'ges/e-vibe' },
+        { text: '뱃지 ② 학생 수준에 맞게 자료 바꾸기 (수업)', go: 'ges/e-level' },
+        { text: '뱃지 ③ 학부모 안내문 초안 작성하기 (업무)', go: 'ges/e-parent' }
       ]
     }
   ],
@@ -443,8 +460,9 @@ window.APP_DATA = {
     { id: 'acc', text: '크롬 브라우저에서 **개인 구글 계정**으로 로그인 (학교·기관 계정은 일부 기능이 막힐 수 있음)' },
     { id: 'studio', text: '`aistudio.google.com` 접속 → 약관 동의까지 완료' },
     { id: 'pdf', text: '실습에 쓸 교과서 PDF나 수업 자료 1개 준비' },
-    { id: 'agy', text: '(4차시) PC에 Antigravity 설치 · 로그인 (설치 권한이 필요할 수 있음)' },
-    { id: 'save', text: '(4차시 전) 3차시에 만든 앱을 ZIP으로 내려받거나 GitHub에 저장' }
+    { id: 'agy', text: '(안티그래비티 실습) PC에 Antigravity 설치 · 로그인 (설치 권한이 필요할 수 있음)' },
+    { id: 'save', text: '(안티그래비티 실습 전) AI 스튜디오에서 만든 앱을 ZIP으로 내려받거나 GitHub에 저장' },
+    { id: 'ges', text: '(GES) **개인 Gmail**로 `쌤.닷컴/ges` 로그인 · 최초 등록 (학교 계정은 배지 오류가 날 수 있음)' }
   ],
 
   glossary: [
@@ -460,10 +478,11 @@ window.APP_DATA = {
     ['API 키', '내 앱이 Gemini를 부를 때 쓰는 열쇠. 남에게 보이면 내 사용량·비용이 쓰일 수 있음'],
     ['배포', '내 PC나 AI 스튜디오 안에서만 보이던 앱을 인터넷 주소로 공개하는 일'],
     ['로컬호스트', '`localhost:3000`처럼 내 PC 안에서만 열리는 개발용 주소'],
-    ['할당량(쿼터)', '정해진 기간 동안 쓸 수 있는 AI 사용량. 다 쓰면 다음 갱신까지 기다려야 함']
+    ['할당량(쿼터)', '정해진 기간 동안 쓸 수 있는 AI 사용량. 다 쓰면 다음 갱신까지 기다려야 함'],
+    ['GES', '구글 AI 에듀케이터 시리즈. 10~15분 세션을 듣고 퀴즈 3문항을 모두 맞히면 디지털 배지를 주는 무료 교원 AI 연수']
   ],
 
-  /* ───────── 3차시: AI 스튜디오 ───────── */
+  /* ───────── PART 1: AI 스튜디오 ───────── */
   studioGroups: [
     { id: 'base', label: '기본', title: '둘러보기 · Playground' },
     { id: 'build', label: 'Build', title: '만들고 다듬기' },
@@ -582,7 +601,7 @@ Build에 그대로 붙여 넣을 수 있도록 역할, 목표, 맥락, 화면 �
       result: '오른쪽 미리보기에서 바로 실행되는 교과 맞춤 웹앱이 완성되고, 내 앱 목록에 저장됩니다.',
       tips: [
         '한 번에 기능을 많이 요청하면 오류가 늘어납니다. **기본 화면 → 기능 1개씩 추가** 순서가 가장 안정적입니다.',
-        '앱 하나를 끝까지 키워 보고 싶다면 맨 아래 **연결 실습**을 따라 해 보세요. 1단계는 여기서, AI 기능 · 데이터베이스는 4차시 안티그래비티에서 이어 붙입니다.'
+        '앱 하나를 끝까지 키워 보고 싶다면 맨 아래 **연결 실습**을 따라 해 보세요. 1단계는 여기서, AI 기능 · 데이터베이스는 안티그래비티에서 이어 붙입니다.'
       ]
     },
     {
@@ -697,7 +716,7 @@ Build에 그대로 붙여 넣을 수 있도록 역할, 목표, 맥락, 화면 �
         head: ['방법', '이럴 때', '알아 둘 점'],
         rows: [
           ['Share (공유)', '동료에게 앱 · 코드를 보여 주거나 함께 고칠 때', '기본은 비공개. 이메일로 초대하면 함께 편집 가능'],
-          ['GitHub', '코드를 안전하게 보관하고 4차시 안티그래비티로 이어 갈 때', '저장소 만들기 → Stage and commit all changes. 비밀값(.env)은 올라가지 않음'],
+          ['GitHub', '코드를 안전하게 보관하고 안티그래비티로 이어 갈 때', '저장소 만들기 → Stage and commit all changes. 비밀값(.env)은 올라가지 않음'],
           ['Publish (공개)', '누구나 접속하는 인터넷 주소가 필요할 때', '구글 클라우드 프로젝트 + 결제 카드 등록 필요. 학교(Workspace) 계정은 막힐 수 있어 개인 계정 권장'],
           ['ZIP 내려받기', '내 PC에서 이어서 작업할 때', 'AI 기능이 있으면 내 PC에서 GEMINI_API_KEY를 따로 넣어야 함']
         ]
@@ -713,14 +732,14 @@ Build에 그대로 붙여 넣을 수 있도록 역할, 목표, 맥락, 화면 �
       result: '코드는 GitHub에 안전하게 보관되고, 필요하면 누구나 접속하는 공개 주소가 생깁니다. 지출 한도가 있어 예상치 못한 비용을 막을 수 있습니다.',
       tips: [
         'AI 기능이 들어간 앱 주소를 여러 사람에게 공개하면 **몇 분 만에도 사용료가 쌓일 수 있습니다.** 수업이 끝나면 공개를 내리거나 한도를 0으로 바꾸세요.',
-        'AI 기능이 없는 화면 위주의 앱은 GitHub에 올린 뒤 Vercel · GitHub Pages 같은 무료 호스팅으로도 공개할 수 있습니다. (1~2차시 실습실이 이 방법)',
-        'GitHub에 올려 두면 4차시에 안티그래비티로 바로 이어받을 수 있습니다.'
+        'AI 기능이 없는 화면 위주의 앱은 GitHub에 올린 뒤 Vercel · GitHub Pages 같은 무료 호스팅으로도 공개할 수 있습니다. (앱스 스크립트 실습실이 이 방법)',
+        'GitHub에 올려 두면 안티그래비티로 바로 이어받을 수 있습니다.'
       ]
     },
     {
       id: 'a-chain', group: 'chain', title: '연결 실습 1단계: 단원 복습 퀴즈 만들어 안티그래비티로 보내기', tag: 'Build → Antigravity', level: '보통', time: '20분',
-      summary: '앞의 실습은 기능을 하나씩 따로 익혔다면, 이번에는 **앱 하나**(단원 복습 퀴즈)를 끝까지 키웁니다. 3차시 AI 스튜디오에서는 **1단계 기본 앱**을 탄탄하게 만들어 넘기고, 4차시 안티그래비티에서 **2단계 AI 기능 · 3단계 데이터베이스**를 붙입니다.',
-      flow: ['1단계 Build: 기본 앱 (3차시)', 'README 정리 · GitHub', '2단계 AI 기능 (4차시)', '3단계 데이터베이스 (4차시)', '교사용 기능 · 성찰일지'],
+      summary: '앞의 실습은 기능을 하나씩 따로 익혔다면, 이번에는 **앱 하나**(단원 복습 퀴즈)를 끝까지 키웁니다. AI 스튜디오에서는 **1단계 기본 앱**을 탄탄하게 만들어 넘기고, 안티그래비티에서 **2단계 AI 기능 · 3단계 데이터베이스**를 붙입니다.',
+      flow: ['1단계 Build: 기본 앱 (AI 스튜디오)', 'README 정리 · GitHub', '2단계 AI 기능 (안티그래비티)', '3단계 데이터베이스 (안티그래비티)', '교사용 기능 · 성찰일지'],
       table: {
         head: ['단계', '어디서', '이 앱에 생기는 것'],
         rows: [
@@ -743,7 +762,7 @@ Build에 그대로 붙여 넣을 수 있도록 역할, 목표, 맥락, 화면 �
         '5문항을 끝까지 풀어 보고, 교사용 문제 편집에서 문제 하나를 고쳐 바로 반영되는지 확인합니다. 안 되는 곳은 캡처해 고쳐 달라고 합니다.',
         '**보내기 준비**: 프롬프트 ②로 README를 만들게 합니다.',
         '오른쪽 위 **GitHub** → 저장소 만들기 → **Stage and commit all changes** (GitHub가 어렵다면 코드 탭에서 **ZIP 내려받기**)',
-        '4차시 **안티그래비티 → 3차시 결과물 이어받기**(프롬프트 ③) → **연결 실습 2~3단계**로 이어 갑니다.'
+        '**안티그래비티 → AI 스튜디오 결과물 이어받기**(프롬프트 ③) → **연결 실습 2~3단계**로 이어 갑니다.'
       ],
       prompts: [
         { title: '① 1단계 · Build: 단원 복습 퀴즈 기본 앱', text:
@@ -765,15 +784,15 @@ Build에 그대로 붙여 넣을 수 있도록 역할, 목표, 맥락, 화면 �
 - 눌러도 반응 없는 버튼이나 쓰지 않는 코드 정리
 - README 맨 아래에 '다음 단계 계획': 2단계 AI 문제 만들기 · AI 힌트, 3단계 데이터베이스 저장 · 교사용 결과 보기` }
       ],
-      result: '시작 · 풀이 · 결과 화면과 교사용 문제 편집을 갖춘 **단원 복습 퀴즈** 기본 앱이 README와 함께 GitHub(또는 ZIP)에 저장되어, 4차시 안티그래비티에서 바로 이어받을 수 있습니다.',
+      result: '시작 · 풀이 · 결과 화면과 교사용 문제 편집을 갖춘 **단원 복습 퀴즈** 기본 앱이 README와 함께 GitHub(또는 ZIP)에 저장되어, 안티그래비티에서 바로 이어받을 수 있습니다.',
       tips: [
         '1단계에서 AI 기능 칩이나 데이터베이스를 미리 켜지 마세요. 2~3단계는 안티그래비티에서 규칙에 따라 계획부터 보며 붙입니다.',
-        '4차시 전에 GitHub 저장 또는 ZIP 내려받기를 꼭 해 두세요. 그래야 안티그래비티에서 바로 이어받을 수 있습니다.'
+        '안티그래비티로 넘어가기 전에 GitHub 저장 또는 ZIP 내려받기를 꼭 해 두세요. 그래야 안티그래비티에서 바로 이어받을 수 있습니다.'
       ]
     }
   ],
 
-  /* ───────── 4차시: 안티그래비티 ───────── */
+  /* ───────── PART 2: 안티그래비티 ───────── */
   agyGroups: [
     { id: 'start', label: '시작', title: '개념 · 설치' },
     { id: 'grow', label: '이어받기', title: '기능 추가 · 수정' },
@@ -829,7 +848,7 @@ Build에 그대로 붙여 넣을 수 있도록 역할, 목표, 맥락, 화면 �
       ]
     },
     {
-      id: 'g-import', group: 'grow', title: '3차시 결과물 이어받기', tag: 'Import', level: '보통', time: '10분',
+      id: 'g-import', group: 'grow', title: 'AI 스튜디오 결과물 이어받기', tag: 'Import', level: '보통', time: '10분',
       summary: 'AI 스튜디오에서 만든 앱을 내 PC로 가져와 안티그래비티 프로젝트로 엽니다. 가져온 뒤에는 바로 고치지 말고, 먼저 에이전트에게 구조를 설명하게 하세요.',
       table: {
         head: ['가져오는 방법', '순서'],
@@ -840,7 +859,7 @@ Build에 그대로 붙여 넣을 수 있도록 역할, 목표, 맥락, 화면 �
         ]
       },
       steps: [
-        '위 방법 중 하나로 3차시 앱 폴더를 안티그래비티 프로젝트로 엽니다. (AI 스튜디오 **연결 실습**에서 만든 단원 복습 퀴즈라면 프롬프트 ③으로 시작 → 다음 **연결 실습 2~3단계**로)',
+        '위 방법 중 하나로 AI 스튜디오에서 만든 앱 폴더를 안티그래비티 프로젝트로 엽니다. (AI 스튜디오 **연결 실습**에서 만든 단원 복습 퀴즈라면 프롬프트 ③으로 시작 → 다음 **연결 실습 2~3단계**로)',
         '프롬프트 ①로 구조 설명을 먼저 받습니다. (아직 코드는 고치지 않게)',
         '프롬프트 ②로 내 PC에서 실행해 브라우저로 보여 달라고 합니다.',
         'AI 기능이 있는 앱이면 에이전트 안내에 따라 `.env` 파일에 내 Gemini API 키를 넣습니다. (키는 화면 공유 중에 보이지 않게 주의)'
@@ -866,7 +885,7 @@ Build에 그대로 붙여 넣을 수 있도록 역할, 목표, 맥락, 화면 �
     },
     {
       id: 'g-chain', group: 'grow', title: '연결 실습 2~3단계: AI 기능 · 데이터베이스 붙이기', tag: 'Gemini · Supabase', level: '도전', time: '25분',
-      summary: '3차시 AI 스튜디오에서 만든 **단원 복습 퀴즈**(1단계)를 이어받아, 안티그래비티에서 **2단계 AI 기능**과 **3단계 데이터베이스(Supabase)**를 붙입니다. 먼저 규칙을 붙여 넣고, 단계마다 계획 → 확인 → 진행 순서를 지킵니다.',
+      summary: 'AI 스튜디오에서 만든 **단원 복습 퀴즈**(1단계)를 이어받아, 안티그래비티에서 **2단계 AI 기능**과 **3단계 데이터베이스(Supabase)**를 붙입니다. 먼저 규칙을 붙여 넣고, 단계마다 계획 → 확인 → 진행 순서를 지킵니다.',
       flow: ['규칙 붙여 넣기', '2단계 AI: 계획 → 진행', '.env에 API 키', '3단계 DB: Supabase 연결', '브라우저로 확인'],
       table: {
         head: ['단계', '이 앱에 생기는 것', '넘어가기 전 확인'],
@@ -886,7 +905,7 @@ Build에 그대로 붙여 넣을 수 있도록 역할, 목표, 맥락, 화면 �
         { kind: 'go', label: 'Supabase 열기', url: 'https://supabase.com/dashboard' }
       ],
       steps: [
-        '‘3차시 결과물 이어받기’ 프롬프트 ③으로 단원 복습 퀴즈를 내 PC에서 실행해 둡니다.',
+        '‘AI 스튜디오 결과물 이어받기’ 프롬프트 ③으로 단원 복습 퀴즈를 내 PC에서 실행해 둡니다.',
         'Customizations → Rules → **+ Workspace**에 아래 **교사용 작업 규칙**을 붙여 넣습니다. (또는 “이 내용을 이 프로젝트 규칙으로 등록해 줘”라고 붙여 넣기)',
         '**2단계**: 프롬프트 ①을 보내고, 구현 계획을 읽은 뒤 진행(Proceed)합니다.',
         '에이전트가 안내하면 `.env` 파일을 열어 `GEMINI_API_KEY=` 뒤에 내 키를 직접 붙여 넣고 저장합니다. (화면 공유 중이면 키가 보이지 않게)',
@@ -940,7 +959,7 @@ Build에 그대로 붙여 넣을 수 있도록 역할, 목표, 맥락, 화면 �
     },
     {
       id: 'g-feature', group: 'grow', title: '기능 추가 · 수정하기', tag: 'Agent', level: '보통', time: '15분',
-      summary: '요청 → 구현 계획 검토 → 진행 → 결과 확인의 흐름으로 3차시 앱을 키웁니다. 계획 단계에서 고치면 코드를 다시 짜는 수고가 크게 줄어듭니다.',
+      summary: '요청 → 구현 계획 검토 → 진행 → 결과 확인의 흐름으로 AI 스튜디오에서 만든 앱을 키웁니다. 계획 단계에서 고치면 코드를 다시 짜는 수고가 크게 줄어듭니다.',
       flow: ['기능 요청', '계획 확인 · 댓글', '진행', 'Walkthrough 읽기', '직접 눌러 보기'],
       steps: [
         '아래 기능 아이디어 중 하나를 골라 “계획부터 보여 줘”라고 요청합니다.',
@@ -966,7 +985,7 @@ Build에 그대로 붙여 넣을 수 있도록 역할, 목표, 맥락, 화면 �
 수업 흐름 예시(도입 5분 · 활동 20분 · 정리 5분)와 주의할 점을 넣고, PDF로도 저장해 줘.` }
       ],
       ideas: ['결과 기록 저장 · CSV 내려받기', '난이도 선택 · 문제 수 설정', '인쇄용 학습지로 만들기', '다크 모드 · 글자 크기 조절', '효과음 · 축하 애니메이션', '교사용 설정 화면 (비밀번호)'],
-      result: '3차시 앱에 새 기능이 추가되고, 무엇을 바꿨는지 정리된 결과 보고서와 확인 스크린샷이 남습니다.',
+      result: 'AI 스튜디오에서 만든 앱에 새 기능이 추가되고, 무엇을 바꿨는지 정리된 결과 보고서와 확인 스크린샷이 남습니다.',
       tips: [
         '마음에 안 드는 방향으로 바뀌었다면 “방금 변경을 되돌려 줘”라고 하면 됩니다. 중요한 단계마다 폴더를 복사해 두거나 GitHub에 저장하면 더 안전합니다.',
         '자주 쓰는 작업 흐름은 “지금까지 한 과정을 스킬(Skill)로 만들어 줘”라고 하면 다음에 한 번에 다시 쓸 수 있습니다.'
@@ -1155,7 +1174,7 @@ description: 학교 행사 안내 가정통신문을 작성한다. "가정통신
         '한글에서 수업전문가 활동 서식(서식4)을 열고, **6차시 표만** 새 문서로 복사합니다.',
         '빈칸에 자리표시를 적습니다: `{{교과}}` `{{단원}}` `{{차시}}` `{{학습목표}}` `{{자료매체}}` `{{실제효과}}` `{{연계성}}` `{{개선방안}}`',
         '파일 → 다른 이름으로 저장 → 형식 **HWPX** → 안티그래비티 프로젝트 폴더에 `성찰일지_6차시_서식.hwpx`로 저장합니다.',
-        '같은 폴더에 근거 자료를 넣습니다: 웹앱 결과 CSV(4차시에 추가한 기능), 수업 메모(`수업메모.md`, 몇 줄이면 충분)',
+        '같은 폴더에 근거 자료를 넣습니다: 웹앱 결과 CSV(안티그래비티에서 추가한 기능), 수업 메모(`수업메모.md`, 몇 줄이면 충분)',
         '프롬프트 ①로 성찰일지를 채운 HWPX를 만들고, 한글에서 열어 표가 깨지지 않았는지 · 내용이 사실인지 확인합니다.',
         '마음에 들면 프롬프트 ②로 이 과정을 스킬로 저장합니다.'
       ],
@@ -1279,6 +1298,200 @@ description: 9+1 수업성찰 일지를 한글(HWPX) 서식에 맞춰 작성한�
     }
   ],
 
+  /* ───────── PART 3: 구글 AI 에듀케이터 시리즈(GES) ───────── */
+  gesGroups: [
+    { id: 'start', label: '시작', title: 'GES 알아보기 · 등록 · 배지 받기' },
+    { id: 'badge', label: '뱃지 따기', title: '해 볼 만한 세션 3개' }
+  ],
+
+  ges: [
+    {
+      id: 'e-intro', group: 'start', title: 'GES란? 세션 한눈에', tag: 'GES', level: '쉬움', time: '5분',
+      summary: '**구글 AI 에듀케이터 시리즈(Google AI Educator Series, GES)**는 Google for Education과 ISTE+ASCD가 함께 만들고, 우리나라 교원 AI 디지털 교육 역량 체계에 맞춘 **무료 AI 리터러시 연수**입니다. 세션 하나가 10~15분으로 짧고, 학습 뒤 퀴즈 3문항을 모두 맞히면 **디지털 배지**를 받습니다.',
+      links: [
+        { label: 'GES 배우는 곳 (쌤.닷컴/ges)', url: GES_URL },
+        { label: '내 배지 확인하는 곳', url: GES_BADGE_URL },
+        { label: '세션 목록 PDF (구글 공식)', url: 'https://services.google.com/fh/files/misc/google_ai_educator_series_ges_content_library_ko.pdf' }
+      ],
+      flow: ['접속 (쌤.닷컴/ges)', '세션 고르기', '학습', '퀴즈 3문항', '디지털 배지'],
+      concepts: [
+        '**비용 없이, 언제든지**: Gemini · NotebookLM 같은 구글 AI 도구를 수업과 업무에 쓰는 방법을 누구나 무료로, 원하는 시간에 배웁니다.',
+        '**짧게 듣고, 골라 듣고, 모아 듣고**: 필요한 세션만 골라 듣거나, 여러 세션을 묶어 학교 연수 · 워크숍으로 쓸 수 있습니다.',
+        '**순서 없이, 원하는 주제부터**: 사전 지식이나 정해진 수강 순서가 없습니다.',
+        '**세 갈래**: ① 기초 다지기(AI 기본 익히기) ② 수업에 활용(학생 지도) ③ 업무에 활용(행정 · 업무 줄이기)'
+      ],
+      table: {
+        head: ['갈래', '세션', '바로 가기'],
+        rows: [
+          ['기초', 'Gemini for Education 입문', '`goo.gle/ges-KR1`'],
+          ['기초', 'Gemini Notebook 소개', '`goo.gle/ges-KR2`'],
+          ['기초', 'Gemini를 활용한 바이브 코딩 입문 → **뱃지 ①**', '`goo.gle/ges-KR3`'],
+          ['수업 (초등)', '학생의 요구 사항에 맞는 (수준별) 자료 조정 → **뱃지 ②**', '`goo.gle/ges-KR4`'],
+          ['수업 (초등)', '자료 및 주장의 신뢰성 평가하기', '`goo.gle/ges-KR5`'],
+          ['수업 (초등)', '독해 지원을 위한 단계별 가이드 만들기', '`goo.gle/ges-KR6`'],
+          ['수업 (초등)', '심층적 인사이트 확보를 위한 리믹스', '`goo.gle/ges-KR7`'],
+          ['수업 (중등)', '수업 계획 및 보조 자료 만들기', '`goo.gle/ges-KR8`'],
+          ['수업 (중등)', '학생의 사고력을 포착하는 평가 방식 설계하기', '`goo.gle/ges-KR9`'],
+          ['수업 (중등)', '학생의 탐구 역량 배양', '`goo.gle/ges-KR10`'],
+          ['수업 (중등)', '비판적 사고를 장려하는 문제 해결 시나리오 설계하기', '`goo.gle/ges-KR11`'],
+          ['업무', '학부모 안내문 초안 작성하기 → **뱃지 ③**', '`goo.gle/ges-KR12`'],
+          ['업무', '벤치마크 데이터를 교육 전략으로 전환하기', '`goo.gle/ges-KR13`'],
+          ['업무', '적시 코칭 시스템 구축하기', '`goo.gle/ges-KR14`']
+        ]
+      },
+      tips: [
+        '`goo.gle/ges-KR○` 주소를 주소창에 넣으면 그 세션으로 바로 갑니다.',
+        '세션은 계속 추가 · 변경됩니다. 최신 목록은 GES 사이트에서 확인하세요.'
+      ]
+    },
+    {
+      id: 'e-join', group: 'start', title: '접속과 최초 등록 (처음 1회)', tag: 'Sign up', level: '쉬움', time: '10분',
+      summary: '처음 한 번만 등록하면, 그다음부터는 로그인하고 세션만 고르면 됩니다. **반드시 개인 구글 계정(@gmail.com)**으로 로그인하세요.',
+      links: [{ label: 'GES 배우는 곳 (쌤.닷컴/ges)', url: GES_URL }],
+      steps: [
+        '주소창에 `쌤.닷컴/ges`를 입력해 접속합니다. 쿠키 안내가 뜨면 동의합니다. (처음에는 영어 화면)',
+        '화면 맨 아래 오른쪽 **English**를 눌러 **한국어**로 바꿉니다.',
+        '‘학습 시작하기’ 아래 **[Sign in]** → **개인 @gmail.com 계정**을 고릅니다.',
+        '지역 목록에서 **Korea** 카드의 [학습 시작하기]를 누릅니다. (로그인 창이 한 번 더 뜨면 같은 계정을 고름)',
+        '듣고 싶은 세션 카드의 [학습 시작하기]를 누르면, 처음 한 번 **최초 사용자 등록** 화면이 나옵니다.',
+        '**이름 · 성**(영문 권장, 배지에 표시됨)과 **학교/조직**에 소속 학교 이름을 적습니다.',
+        '로그인 이메일은 자동으로 들어갑니다(수정 불가). 이메일 유형은 **개인 이메일 주소**, 아래 **학교/조직 이메일**(필수) 칸에는 학교 메일을 적습니다.',
+        '직책 **Teacher** → 교육 단계 **Primary & Secondary Education** → 국가 **Korea, Republic of** → 교육 언어 **한국어**',
+        '만 18세 이상 · 약관 동의 2개(필수)를 체크하고 **[다음]** → 고른 세션의 학습 자료가 열립니다.'
+      ],
+      tips: [
+        '학교 · 교육청 계정은 보안 정책 때문에 **배지 발급 오류(403)**가 날 수 있고, 학교를 옮기면 배지 확인이 어려울 수 있습니다.',
+        '국가 목록에서 바로 위의 **Korea, Democratic People\'s Republic of**(북한)와 헷갈리지 마세요.',
+        '로그인은 개인 Gmail, ‘학교/조직 이메일’ 칸에는 학교 메일 — 둘이 달라도 됩니다.',
+        '한국어로 바꿔도 일부 문구는 영어로 남아 있을 수 있습니다.'
+      ]
+    },
+    {
+      id: 'e-badge', group: 'start', title: '퀴즈 풀고 배지 받기', tag: 'Badge', level: '쉬움', time: '5분',
+      summary: '세션을 끝까지 학습한 뒤 **퀴즈 3문항을 모두 맞히면(3/3)** 디지털 배지를 받습니다. 한 문항이라도 틀리면 다시 응시합니다.',
+      links: [{ label: '내 배지 확인하는 곳', url: GES_BADGE_URL }],
+      flow: ['세션 학습', '[배지 얻기]', '퀴즈 3문항', '교육 의견 · 기관 코드', '배지 확인'],
+      steps: [
+        '세션 학습 자료를 끝까지 보고, 화면 안내에 따라 Gemini · NotebookLM을 직접 실행해 봅니다.',
+        '세션 목록으로 돌아와 **[배지 얻기]** → **[다음]**을 눌러 평가로 이동합니다.',
+        '퀴즈 3문항에 답합니다. **3문항을 모두** 맞혀야 통과입니다.',
+        '‘교육 의견’의 **“본 교육을 어떤 경로로 수강하게 되셨나요?”** 문항에서 **Other**를 고르고, ‘Please specify...’ 칸에 기관 코드 `JAKOR`(영문 대문자)를 적습니다.',
+        '통과하면 **Accredible** 페이지에서 디지털 배지를 확인합니다. 받은 배지는 위 ‘내 배지 확인하는 곳’에서 다시 볼 수 있습니다.'
+      ],
+      snippets: [{ name: '기관 코드 (교육 의견 → Other)', text: 'JAKOR' }],
+      result: '세션마다 디지털 배지가 하나씩 쌓입니다. 배지 링크는 연수 이수 증빙이나 동료와의 나눔 자료로 쓸 수 있습니다.',
+      tips: [
+        '퀴즈를 틀려도 다시 응시할 수 있습니다. 학습 자료를 한 번 더 보고 도전하세요.',
+        '배지에 표시되는 이름은 최초 등록 때 적은 이름입니다.',
+        '연수 담당자가 다른 기관 코드를 안내했다면 그 코드를 적습니다.'
+      ]
+    },
+    {
+      id: 'e-vibe', group: 'badge', title: '뱃지 ① Gemini를 활용한 바이브 코딩 입문', tag: '기초', level: '쉬움', time: '15분',
+      summary: 'AI 스튜디오에서 해 본 **바이브 코딩**을 GES 기초 세션으로 정리하고 배지를 받습니다. 세션을 들은 뒤 **Gemini 캔버스**로 수업 도구 하나를 직접 만들어 봅니다.',
+      links: [
+        { label: '세션 바로 가기 (goo.gle/ges-KR3)', url: 'https://goo.gle/ges-KR3' },
+        { label: 'Gemini 열기', url: 'https://gemini.google.com/' }
+      ],
+      steps: [
+        '`goo.gle/ges-KR3`으로 세션을 열고 학습 자료를 끝까지 봅니다.',
+        'Gemini를 열고 입력창 아래 도구에서 **캔버스(Canvas)**를 켭니다.',
+        '아래 프롬프트를 붙여 넣고 [ ] 부분만 내 수업에 맞게 바꿉니다. 오른쪽 미리보기에서 바로 실행됩니다.',
+        '“버튼을 더 크게”, “끝나면 박수 소리”처럼 **말로 한 번 더 고쳐** 봅니다.',
+        '세션 목록으로 돌아가 **[배지 얻기]** → 퀴즈 3/3 → 기관 코드 입력 → 배지 확인'
+      ],
+      prompts: [
+        { title: '실습 · 모둠 발표 도우미 (Gemini 캔버스)', text:
+`너는 초등 교사를 돕는 웹앱 개발자야. 캔버스에서 HTML 파일 하나로 동작하는 '모둠 발표 도우미'를 만들어 줘.
+- 대상: [초등 5학년], 전자칠판에 띄워 쓸 거야
+- 기능 1: 모둠 수(2~8)를 고르면 [발표 순서 뽑기] 버튼으로 순서를 무작위로 섞어 보여 주기
+- 기능 2: 발표 시간(1~5분)을 고르는 타이머, 30초 남으면 색이 바뀌고 끝나면 알림
+- 디자인: 큰 글씨, 밝은 색, 손가락으로 누르기 쉬운 큰 버튼
+- 학생 이름은 받지 않고 '1모둠, 2모둠'으로만 표시
+완성되면 사용 방법을 3줄로 알려 줘.` }
+      ],
+      result: '전자칠판에서 바로 쓰는 발표 도우미가 완성되고, 바이브 코딩 입문 배지를 받습니다.',
+      tips: [
+        'AI 스튜디오 Build와 Gemini 캔버스가 무엇이 같고 다른지 비교해 보면 세션 내용이 더 잘 정리됩니다.',
+        '마음에 드는 결과는 캔버스 오른쪽 위 **공유**로 링크를 만들어 동료에게 보낼 수 있습니다.'
+      ]
+    },
+    {
+      id: 'e-level', group: 'badge', title: '뱃지 ② 학생 수준에 맞게 자료 바꾸기', tag: '수업 활용', level: '쉬움', time: '15분',
+      summary: 'GES 수업 활용 세션 **‘학생의 요구 사항에 맞는 (수준별) 자료 조정’**을 듣고, 같은 읽기 자료를 세 수준의 활동지로 바꿔 봅니다. 핵심 개념은 같게, 표현과 깊이만 다르게 만드는 것이 요점입니다.',
+      links: [
+        { label: '세션 바로 가기 (goo.gle/ges-KR4)', url: 'https://goo.gle/ges-KR4' },
+        { label: 'Gemini 열기', url: 'https://gemini.google.com/' }
+      ],
+      steps: [
+        '`goo.gle/ges-KR4`로 세션을 열고 학습 자료를 끝까지 봅니다.',
+        'Gemini를 열고 아래 프롬프트 ①을 붙여 넣습니다. 읽기 자료는 내 수업 자료로 바꿔도 됩니다.',
+        '세 활동지의 핵심 개념이 같은지, 사실이 틀린 곳은 없는지 확인합니다.',
+        '프롬프트 ②로 같은 대화에서 이어서 요청해 봅니다.',
+        '세션 목록으로 돌아가 **[배지 얻기]** → 퀴즈 3/3 → 기관 코드 입력 → 배지 확인'
+      ],
+      prompts: [
+        { title: '① 세 수준 활동지 만들기', text:
+`너는 초등 [과학] 수업을 돕는 교사 조수야. 아래 읽기 자료를 학생 수준에 맞게 세 가지로 바꿔 줘.
+
+[읽기 자료]
+식물은 뿌리로 물을 흡수하고, 잎에서 햇빛을 이용해 양분을 만듭니다. 이 과정을 광합성이라고 합니다. 광합성을 할 때 식물은 이산화 탄소를 받아들이고 산소를 내보냅니다. 그래서 식물은 우리가 숨 쉬는 공기를 깨끗하게 하는 데에도 도움을 줍니다.
+
+[세 가지 수준]
+1. 기초: 짧은 문장, 쉬운 낱말, 어려운 낱말 뜻풀이 3개
+2. 기본: 원래 내용 그대로, 핵심 낱말 굵게 표시
+3. 심화: 내용을 조금 더하고 '왜 그럴까?' 질문 2개
+- 세 수준 모두 핵심 개념(물 · 햇빛 · 이산화 탄소 → 양분 · 산소)은 같게
+- 학생에게 수준 이름이 보이지 않게 '가 · 나 · 다' 활동지로 표시
+- 마지막에 세 활동지에 함께 쓸 확인 문제 3개` },
+        { title: '② 이어서 요청하기', text:
+`'가' 활동지에 그림으로 표현할 수 있는 부분을 표시하고, 글을 읽기 어려운 학생을 위해 교사가 소리 내어 읽어 줄 때 쓸 짧은 대본도 만들어 줘.` }
+      ],
+      result: '같은 개념을 다루는 가 · 나 · 다 세 활동지와 공통 확인 문제가 완성되고, 수업 활용 배지를 받습니다.',
+      tips: [
+        '학생 이름 · 성적 · 진단 결과 같은 개인정보는 넣지 않습니다. “읽기가 느린 학생”처럼 특성만 설명하세요.',
+        'AI가 바꾼 자료는 초안입니다. 내용이 정확한지, 학년 수준에 맞는지 교사가 꼭 확인합니다.'
+      ]
+    },
+    {
+      id: 'e-parent', group: 'badge', title: '뱃지 ③ 학부모 안내문 초안 작성하기', tag: '업무 활용', level: '쉬움', time: '15분',
+      summary: 'GES 업무 활용 세션 **‘학부모 안내문 초안 작성하기’**를 듣고, 실제로 자주 쓰는 안내문 초안을 Gemini로 만들어 봅니다. 빠진 정보는 지어내지 않게 하고, 마지막 확인은 교사가 합니다.',
+      links: [
+        { label: '세션 바로 가기 (goo.gle/ges-KR12)', url: 'https://goo.gle/ges-KR12' },
+        { label: 'Gemini 열기', url: 'https://gemini.google.com/' }
+      ],
+      steps: [
+        '`goo.gle/ges-KR12`로 세션을 열고 학습 자료를 끝까지 봅니다.',
+        'Gemini를 열고 아래 프롬프트 ①의 [ ] 부분을 우리 학교 행사로 바꿔 붙여 넣습니다.',
+        '[확인 필요] 표시가 된 곳과 날짜 · 요일 · 장소가 맞는지 확인합니다.',
+        '프롬프트 ②로 쉬운 한국어 · 번역본도 만들어 봅니다.',
+        '세션 목록으로 돌아가 **[배지 얻기]** → 퀴즈 3/3 → 기관 코드 입력 → 배지 확인'
+      ],
+      prompts: [
+        { title: '① 안내문 초안', text:
+`너는 초등학교 담임교사의 업무를 돕는 조수야. 아래 정보로 학부모 안내문 초안을 써 줘.
+- 행사: [현장체험학습]
+- 날짜 · 장소: [○월 ○일(○), ○○과학관]
+- 대상: [4학년 학생]
+- 준비물 · 복장: [도시락, 물, 편한 운동화]
+- 문의: [4학년 연구실]
+조건
+1. 정중하고 따뜻한 존댓말, A4 한 장 분량
+2. 인사말 → 목적 → 세부 안내 표 → 협조 부탁 → 맺음말 순서
+3. 학생 · 보호자 개인정보는 넣지 않기
+4. 빠진 정보는 지어내지 말고 [확인 필요]로 표시
+5. 마지막에 교사가 꼭 확인할 점 3가지를 따로 적어 줘` },
+        { title: '② 쉬운 한국어 · 번역본', text:
+`같은 안내문을 한국어가 서툰 보호자도 읽기 쉽게 짧은 문장의 쉬운 한국어로 다시 써 줘. 그 아래에 영어 번역본도 붙여 줘.` }
+      ],
+      result: '바로 다듬어 쓸 수 있는 안내문 초안과 쉬운 한국어 · 번역본이 완성되고, 업무 활용 배지를 받습니다.',
+      tips: [
+        '번역본은 원어민이나 다문화 담당 선생님께 한 번 확인받고 보내면 더 안전합니다.',
+        '자주 쓰는 안내문은 안티그래비티의 **스킬(Skills)**로 만들어 두면 “가정통신문 써 줘” 한마디로 같은 형식이 나옵니다. (안티그래비티 → 스킬)'
+      ]
+    }
+  ],
+
   /* ───────── 비교 ───────── */
   compare: {
     rows: [
@@ -1387,24 +1600,25 @@ description: 9+1 수업성찰 일지를 한글(HWPX) 서식에 맞춰 작성한�
 
     $('#view-home').innerHTML = `
       <div class="card hero">
-        <div class="kicker">2026 AI·디지털지식나눔교사 · 3~4차시</div>
+        <div class="kicker">구글 AI 도구로 만드는 교과 맞춤 웹앱</div>
         <h1>말로 설명하면 앱이 되고,<br>에이전트가 그 앱을 키웁니다</h1>
-        <p class="lead">3차시에는 웹에서 바로 쓰는 <b>구글 AI 스튜디오</b>로 교과 맞춤 웹앱을 만들고, 4차시에는 내 PC에서 일하는 <b>안티그래비티</b> 에이전트와 함께 그 앱에 기능을 더합니다. 마지막에는 우리 학교 적용 계획까지 세워 봅니다.</p>
+        <p class="lead">먼저 웹에서 바로 쓰는 <b>구글 AI 스튜디오</b>로 교과 맞춤 웹앱을 만들고, 이어서 내 PC에서 일하는 <b>안티그래비티</b> 에이전트와 함께 그 앱에 기능을 더합니다. <b>구글 AI 에듀케이터 시리즈(GES)</b>로 AI 활용 역량을 디지털 배지로 인증하고, 마지막에는 우리 학교 적용 계획까지 세워 봅니다.</p>
         <div class="meta">
-          <span class="badge">📅 ${esc(c.date)}</span>
+          <span class="badge">🏅 GES 디지털 배지</span>
           <span class="badge">💻 크롬 + 개인 구글 계정</span>
           <span class="badge">✍️ ${esc(c.author)}</span>
         </div>
         <div class="actions">
-          <a class="btn primary" href="#studio">3차시 AI 스튜디오 시작 →</a>
-          <a class="btn" href="#agy">4차시 안티그래비티</a>
-          <a class="btn" ${ext(c.prevLab)}>1~2차시 실습실 ↗</a>
+          <a class="btn primary" href="#studio">AI 스튜디오 시작 →</a>
+          <a class="btn" href="#agy">안티그래비티</a>
+          <a class="btn" href="#ges">GES 배지 따기</a>
+          <a class="btn" ${ext(c.prevLab)}>앱스 스크립트 실습실 ↗</a>
         </div>
       </div>
 
       <div class="section">
-        <div class="section-head"><h2>오늘의 흐름</h2><p>항목을 누르면 해당 실습으로 이동합니다.</p></div>
-        <div class="grid g2">${D.sessions.map(session).join('')}</div>
+        <div class="section-head"><h2>실습 흐름</h2><p>항목을 누르면 해당 실습으로 이동합니다.</p></div>
+        <div class="grid g3">${D.sessions.map(session).join('')}</div>
       </div>
 
       <div class="section">
@@ -1534,10 +1748,12 @@ description: 9+1 수업성찰 일지를 한글(HWPX) 서식에 맞춰 작성한�
 
   /* ── LAB ROOMS ── */
   const ROOMS = {
-    studio: { title: 'AI 스튜디오 실습실', desc: '3차시 · 웹에서 바로 만드는 교과 맞춤 웹앱', labs: D.studio, groups: D.studioGroups,
-      shortcut: { label: 'AI 스튜디오 열기', url: 'https://aistudio.google.com/' }, next: { label: '4차시 안티그래비티로 →', href: '#agy' } },
-    agy: { title: '안티그래비티 실습실', desc: '4차시 · 내 PC에서 에이전트와 함께 키우기', labs: D.agy, groups: D.agyGroups,
-      shortcut: { label: 'Antigravity 다운로드', url: 'https://antigravity.google/' }, next: { label: '적용 계획 세우기 →', href: '#plan' } }
+    studio: { title: 'AI 스튜디오 실습실', desc: '웹에서 바로 만드는 교과 맞춤 웹앱', labs: D.studio, groups: D.studioGroups,
+      shortcut: { label: 'AI 스튜디오 열기', url: 'https://aistudio.google.com/' }, next: { label: '안티그래비티로 →', href: '#agy' } },
+    agy: { title: '안티그래비티 실습실', desc: '내 PC에서 에이전트와 함께 키우기', labs: D.agy, groups: D.agyGroups,
+      shortcut: { label: 'Antigravity 다운로드', url: 'https://antigravity.google/' }, next: { label: 'GES 배지 따기 →', href: '#ges' } },
+    ges: { title: 'GES 배지 따기', desc: '구글 AI 에듀케이터 시리즈 · 무료 AI 연수와 디지털 배지', labs: D.ges, groups: D.gesGroups,
+      shortcut: { label: 'GES 시작하기', url: 'https://educertifications.google/google-ai-educator-series' }, next: { label: '적용 계획 세우기 →', href: '#plan' } }
   };
 
   function renderRoom(roomKey, labId) {
@@ -1628,13 +1844,13 @@ description: 9+1 수업성찰 일지를 한글(HWPX) 서식에 맞춰 작성한�
   function renderCompare() {
     const C = D.compare;
     $('#view-compare').innerHTML = `
-      <div class="section-head" style="margin-top:4px"><h2 style="font-size:26px">비교 · 선택</h2><p>3차시와 4차시 도구는 경쟁 관계가 아니라 이어지는 단계입니다.</p></div>
+      <div class="section-head" style="margin-top:4px"><h2 style="font-size:26px">비교 · 선택</h2><p>두 도구는 경쟁 관계가 아니라 이어지는 단계입니다.</p></div>
       <div class="ladder">${C.ladder.map(l => `<div><em>STEP ${esc(l.step)}</em><b>${esc(l.name)}</b><p>${esc(l.desc)}</p></div>`).join('')}</div>
 
       <div class="section">
         <div class="section-head"><h2>AI 스튜디오 vs 안티그래비티</h2></div>
         <div class="table-wrap"><table>
-          <tr><th style="width:18%">구분</th><th>AI 스튜디오 (3차시)</th><th>안티그래비티 (4차시)</th></tr>
+          <tr><th style="width:18%">구분</th><th>AI 스튜디오</th><th>안티그래비티</th></tr>
           ${C.rows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}
         </table></div>
       </div>
@@ -1754,13 +1970,13 @@ description: 9+1 수업성찰 일지를 한글(HWPX) 서식에 맞춰 작성한�
     });
   }
 
-  /* ── SHARE (1~2차시와 같은 게시판) ── */
+  /* ── SHARE (앱스 스크립트 실습실과 같은 게시판) ── */
   const TOOLS = ['AI Studio', 'Antigravity', 'Gemini Canvas', 'Apps Script', 'AppSheet', '기타'];
   let shareItems = [], shareFilter = '전체', shareQuery = '', shareTimer = null;
 
   function renderShare() {
     $('#view-share').innerHTML = `
-      <div class="section-head" style="margin-top:4px"><h2 style="font-size:26px">함께 공유</h2><p>AI 스튜디오 · 안티그래비티로 만든 작품을 올리고 서로 둘러봅니다. (1~2차시 게시판과 같은 곳에 모입니다)</p></div>
+      <div class="section-head" style="margin-top:4px"><h2 style="font-size:26px">함께 공유</h2><p>AI 스튜디오 · 안티그래비티로 만든 작품을 올리고 서로 둘러봅니다. (앱스 스크립트 실습실 게시판과 같은 곳에 모입니다)</p></div>
       <div class="share-layout">
         <div class="card pad">
           <h3 style="font-size:17px;margin-bottom:14px">내 작품 올리기</h3>
@@ -1891,15 +2107,15 @@ description: 9+1 수업성찰 일지를 한글(HWPX) 서식에 맞춰 작성한�
   function route() {
     const raw = decodeURIComponent(location.hash.replace(/^#/, '')) || 'home';
     const [view, sub] = raw.split('/');
-    const known = ['home', 'studio', 'agy', 'compare', 'plan', 'share'];
+    const known = ['home', 'studio', 'agy', 'ges', 'compare', 'plan', 'share'];
     const v = known.includes(view) ? view : 'home';
 
     document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === 'view-' + v));
     document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('active', a.dataset.view === v));
 
-    if (v === 'studio' || v === 'agy') {
-      // 두 실습실은 같은 id(pb-make 등)를 쓸 수 있으므로 다른 실습실 화면은 비움
-      $('#view-' + (v === 'studio' ? 'agy' : 'studio')).innerHTML = '';
+    if (ROOMS[v]) {
+      // 실습실끼리 같은 id(pb-make 등)를 쓸 수 있으므로 다른 실습실 화면은 비움
+      Object.keys(ROOMS).filter(k => k !== v).forEach(k => { $('#view-' + k).innerHTML = ''; });
       renderRoom(v, sub);
       window.scrollTo(0, 0);
     } else {
